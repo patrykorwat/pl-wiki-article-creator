@@ -79,6 +79,10 @@ Artykuł przeglądowy (np. Al Jazeera "What is the St Petersburg forum") może b
 
 Nie potwierdzał natomiast: konkretnych liczb uczestników dla lat 1997–2015, udziału Łukaszenki w 1998, Zemana w 2001, Sarkozy'ego w 2010, Merkel w 2013, Lenexpo w 2006 itd. Te tezy wymagają własnych, odrębnych źródeł.
 
+#### Audyt liczbowy przy porównaniu z obcą Wikipedią
+
+Porównanie draftu z obcą wiki (PL↔EN/DE) rób jako audyt liczbowy w OBIE strony: każdą liczbę, która różni się między wiki albo nigdy nie miała potwierdzenia w źródle pierwotnym, rozstrzygnij u źródła, do którego odsyła obca wiki — nigdy przez wzajemne cytowanie dwóch wiki (błąd propaguje się między nimi). Liczby obcej wiki niesprawdzalne u źródła pierwotnego odnotuj w pliku badawczym z zakazem przenoszenia do hasła. Szczególnie pilnuj wzorów i rzędów wielkości przepisanych z pamięci (stosunek mas zamiast mas molowych pod pierwiastkiem, liczba stopni kaskady) — błąd faktograficzny pod przypisaniem jest trudniejszy do wykrycia niż jego brak, bo przechodzi verify script.
+
 ### Krok 4: Czy dane bibliograficzne są poprawne?
 
 - Tytuł — dokładnie taki, jak w źródle
@@ -109,6 +113,10 @@ Jeśli odpowiedź brzmi „nie", „nie wiem" lub „może" — nie dodawaj przy
 ## Stanowiska instytucji — zawsze z aktu pierwotnego
 
 Tezę o tym, CO instytucja uznała/postulowała, weryfikuj w akcie pierwotnym (EUR-Lex), nie w relacjach prasowych — nawet kilka zgodnych opracowań wtórnych potrafi odwrócić sens (zamienić „instrument właściwy, X dopuszczalny jako alternatywa” na „preferencja dla X”). Weryfikacja recenzji to naturalny moment, by taką tezę podnieść z aktu — pełny tekst przez przeglądarkę albo greppowalny PDF, nie press release ani serwis typu tracker.
+
+## Numery aktów prawnych — nigdy z pamięci
+
+Numer aktu (COM(x)/C(x)/decyzja/SEK) sprawdź przez wyszukanie TYTUŁU w EUR-Lex i odczytanie numeru z trafienia — nigdy nie cytuj numeru z pamięci ani z pamięci innej wiki. Sąsiednie numery w tej samej serii dotyczą zupełnie innych tematów: COM(2008) 394 to Small Business Act, a wniosek o SPE to COM(2008) 396; „C(2014) 9049” brzmi jak numer wycofania wniosku, a jest pomocą dla producentów mleka. Prawidłowa ścieżka: wyszukaj tytuł → odczytaj CELEX i numer → dopiero wtedy wpisuj do {{cytuj}}. Analogicznie data wycofania/ogłoszenia wniosku: bierz ją z dokumentu wycofującego (SWD) albo ogłoszenia w Dz.U., nie z daty, która „jest logiczna”.
 
 ## Przykład porażki (Stepan Rudnycki — lipiec 2026)
 

@@ -12,7 +12,7 @@ Unikaj TASS i domen .ru jako głównych źródeł (kontrola Kremla); strategia a
 - Dane rejestrowe KRS cytuj Z WYŁĄCZNIE oficjalnego źródła: `https://www.biznes.gov.pl/pl/wyszukiwarka-firm/wpis/krs/<numer>` (biznes.gov.pl), NIGDY przez pośredników (rejestr.io, krs.infoveriti, krs-pobierz, infoveriti itp.)
 - Demagog (demagog.org.pl) i podobne serwisy fact-checking
 - Blogi producenta jako jedyne źródło twierdzeń o produkcie
-- Wikipedia jako źródło dla siebie
+- Wikipedia jako źródło dla siebie — zakaz `opublikowany = Wikipedia (ang.)`/`(pl.)` w {{cytuj}}: fakt znaleziony na wiki dokumentuj PO źródle pierwotnym, które wiki przy nim podaje (idź za refami hasła i cytuj je); samo wiki jako opublikowany to błąd masowo usuwany na recenzji, a tytuł z en.wiki przy URL-u obcego serwisu daje dodatkowo wewnętrznie sprzeczny ref
 - **Wszelkie portale typu wiki** (w tym openlist.wiki, wikia/fandom, memory/wiki itp.) – treść edytowalna przez użytkowników, brak recenzji naukowej, nieakceptowalna jako źródło w artykule encyklopedycznym
 - Blogi osobiste bez weryfikacji faktów
 - Fora internetowe
@@ -100,3 +100,6 @@ Dla haseł jednostek/rodzajów wojsk user oczekuje najpierw sekcji „Zadania”
 - Tylko pierwsza strona w Crossref (`page: '61'`) ≠ pełny zakres; zakresu (61–78) szukaj na stronie/JSTOR pracy, a gdy dostępny jest tylko pierwszy — cytuj bez `s=` lub z pojedynczą stroną, nie wymyślaj końca zakresu.
 - Polskie czasopisma humanistyczne szukaj w repozytoriach (rcin.org.pl): starsze roczniki (Kwartalnik Historyczny i pod.) są OA jako PDF, a strona publikacji podaje autora i rocznik — tezę potwierdzaj greppem po treści PDF-a, nie po metadanych.
 - Tylko peer-reviewed (monografie, czasopisma z IF) do definicji/klasyfikacji. NIE dziennikarze do definicji, NIE prace magisterskie, NIE portale typu wiki.
+- **arXiv NIE jest peer-reviewed** — preprint może służyć do faktów i jako źródło definicji formalnej (wzory, własności interfejsu), ale w prozie pisz „w literaturze”, nigdy „w badaniach recenzowanych”; nie przypisuj preprintowi rangi, której nie ma. Gdy dziedzina jest za młoda na peer review (miesiące od narodzin konceptu), definicję leadową opieraj na najbardziej rygorystycznym dostępnym źródle (survey nazwanych badaczy > dokumentacja producenta) i rozróżnij w prozie terminy: nazwa formalna klasy / termin roboczy / nazwa produktowa producenta.
+- **Blog producenta NIGDY w zdaniu definicyjnym konceptu** — jest źródłem faktów o własnym produkcie (daty wydania, metody treningu, deklaracje producenta), nie źródłem definicji klasy. Definicja klasy z blogu producenta = zarzut „blogowa definicja”; przenieś blog do części historycznej/faktów o wydaniu.
+- **Definiując nowy koncept, sprawdź najpierw, czy istniejące hasło o tej samej nazwie nie znaczy czegoś innego** (pl i en) — koncept teoriodecyzny vs klasa AI to dwa różne artykuły z hatnote i dwiema encjami Wikidanych, nie scalanie (por. `references/pl-wiki-spinoff-hasla.md`).

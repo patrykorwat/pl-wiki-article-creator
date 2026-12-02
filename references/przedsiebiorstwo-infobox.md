@@ -41,7 +41,7 @@ Na podstawie rzeczywistego szablonu pl.wiki (zweryfikowane przez API).
 
 ## Pola NIEISTNIEJĄCE (powodują błąd)
 
-- `www` / `strona` / `strona internetowa` → **nie istnieją**
+- `strona` / `strona internetowa` → **nie istnieją** (poprawne jest `www` — potwierdzone TemplateData 28.11.2026)
 - `logo_size` → **nie istnieje**
 - `image` / `caption` → **nie istnieją** (to en.wiki)
 - `type` / `traded_as` → **nie istnieją**
@@ -79,6 +79,14 @@ RÓB:
  |commons           = Seven & i Holdings
 ```
 (w polu infoboxu)
+
+## Spółki notowane w USA: SEC jako źródło pierwotne finansów
+
+1. **Dokumenty: `sec.gov/Archives/edgar/data/<CIK>/…`** — 10-K (roczne), 10-Q (kwartalne, segmenty government/commercial), press release wyników jako exhibit 8-K (przychody kwartalne + prognoza FY). To źródło pierwotne, silniejsze niż Britannica/agregatory; podpinaj do sekcji finansowej i do infoboxu.
+2. **Każdą kwotę zweryfikuj w XBRL API zanim wstawisz:** `https://data.sec.gov/api/xbrl/companyconcept/CIK<10-cyfrowy-CIK>/us-gaap/NetIncomeLoss.json` (albo `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`) — zwraca wartości per okres z formularzem; filtry: `form == '10-K'`, `end[5:7] == '12'` dla roku finansowego. Ochrona przed wpisaniem wartości z poprzedniego roku pod nowym rokiem.
+3. **Przy odświeżeniu sekcji finansowej na rok X podmień infobox w TYM SAMYM edycji** (`|rok=`, `|przychody=`, `|wynik netto=`, ewentualnie `|zatrudnienie=`) — infobox renderuje się z nagłówkiem roku i stare kwoty pod nowym rokiem to błąd faktograficzny, który przechodzi przez render-check.
+4. **Prognozę (guidance) zawsze formułuj jako prognozę spółki** („podniosła prognozę… do X, co odpowiadałoby wzrostowi o Y%”), nigdy jako fakt o wyniku roku.
+5. Nie mieszaj okresów w jednym porównaniu (dane roczne roku X + kapitalizacja z listopada roku X+2 bez rozdzielenia zdaniami i refami).
 
 ## Znane pułapki
 

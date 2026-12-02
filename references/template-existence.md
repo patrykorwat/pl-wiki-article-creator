@@ -12,12 +12,14 @@ Idź do `https://pl.wikipedia.org/wiki/Szablon:Nazwa_szablonu` i zobacz, czy str
 | `{{Przypisy}}` | Sekcja przypisów (NIE `<references>`) |
 | `{{Osobny artykuł|Nazwa}}` | Odnośnik do głównego artykułu w sekcji |
 | `{{cytuj}}` | Uniwersalny szablon cytowania (mała litera!) |
+| `{{Cytat}}` (z dużej) | Blok cytatu; TYLKO pola nazwane `treść=`/`autor=`/`źródło=` — pozycyjne `1=`/`2=` dają „Przestarzałe pola: 1 oraz 2” |
 | `{{Biogram infobox}}` | Infobox dla osób |
 | `{{Przedsiębiorstwo infobox}}` | Infobox dla firm |
 | `{{Instytucja państwowa infobox}}` | Infobox dla instytucji |
 | `{{Serial infobox}}` / `{{Film infobox}}` | Infobox dla filmów/seriali |
 | `{{Miejscowość infobox}}` | Infobox dla miejscowości |
 | `{{Wydarzenie infobox}}` | Infobox dla wydarzeń |
+| `{{Język programowania infobox}}` | Infobox dla języków programowania (pola: references/infoboksy.md) |
 | `{{Rakieta nośna infobox}}` | Infobox dla konkretnych rakiet nośnych |
 | `{{tabela-tak|tekst}}` | Zielona komórka tabeli z tekstem |
 | `{{tabela-nie|tekst}}` | Czerwona komórka tabeli z tekstem |
@@ -34,7 +36,7 @@ Idź do `https://pl.wikipedia.org/wiki/Szablon:Nazwa_szablonu` i zobacz, czy str
 | Szablon | Zamiast tego |
 |---|---|
 | `{{Właściwy tytuł|...}}` | Nie używaj; pl.wiki nie ma tego szablonu |
-| `{{Short description|...}}` | Nie używaj; pl.wiki nie ma odpowiednika (`{{Krótki opis}}` też nie istnieje) |
+| `{{Short description|...}}` / `{{Krótki opis}}` | Nie używaj; pl.wiki nie ma odpowiednika — po prostu pomijaj short description |
 | `{{Astronautyka}}` | Nie istnieje na pl.wiki |
 | `{{Nowe technologie|tematyka=...}}` | Nie istnieje na pl.wiki |
 | `{{Operacyjny}}` / `{{Dropped}}` / `{{Yes}}` / `{{No}}` | Użyj `{{tabela-tak}}` / `{{tabela-nie}}` w tabelach |

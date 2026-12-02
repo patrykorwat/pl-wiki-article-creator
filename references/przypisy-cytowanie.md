@@ -24,13 +24,13 @@ Standard dla WSZYSTKICH przypisów (preferencja użytkownika 2026-10-31; wzorce 
 
 | Parametr | Znaczenie | Uwaga |
 |---|---|---|
-| `autor=` | Imię Nazwisko (wielu po przecinku, NIE średnikiem) | |
+| `autor=` | Imię Nazwisko, Imię Nazwisko (wielu PO PRZECINKU w jednym polu — NIE średnikiem). **Pole `autorzy=` NIE ISTNIEJE** — render podglądu wklejenia: „Nieznane pola: „autorzy”” (26 XI 2026, Laser Ramana ×6, wcześniej SILEX jcp12); verify_render przepuszcza je bez słowa, wiarygodny jest dopiero podgląd wklejenia | |
 | `tytuł=` | Tytuł artykułu/strony | |
 | `url=` | Pełny adres URL | Zweryfikuj przez web_fetch |
 | `opublikowany=` / `czasopismo=` / `wydawca=` | Nazwa źródła | |
 | `data=` | Data publikacji (YYYY-MM-DD lub YYYY) | NIE `rok=` |
 | `data dostępu=` | Data sprawdzenia źródła | |
-| `s=` | Numer strony | NIE `strony=`. Dozwolone tylko w szablonie cytuj — w Cytuj stronę / Cytuj książkę używaj parametru `strony=` (wpadka z renderem Nieznane pola, Influencer 10.2026) |
+| `s=` (BEZ kropki) | Numer strony | NIE `strony=`, NIE `s.=` — kropka w nazwie parametru daje „Nieznane pole: „s.”” (parser zna tylko gołe `s`). Dozwolone tylko w szablonie cytuj — w Cytuj stronę / Cytuj książkę używaj parametru `strony=` (wpadka z renderem Nieznane pola, Influencer 10.2026) |
 | `isbn=` | ISBN | Sprawdź cyfrę kontrolną |
 | `archiwum=` | Link do archiwum (web.archive.org) | |
 | `zarchiwizowano=` | Data archiwizacji | |
@@ -45,14 +45,17 @@ Standard dla WSZYSTKICH przypisów (preferencja użytkownika 2026-10-31; wzorce 
 | `pmid=` / `pmc=` | PubMed ID | |
 | `oclc=` | OCLC number | |
 
-**Częsty błąd — nieznane parametry, które WYWOŁUJĄ „Nieznane pola":**
-- `strony=` → użyj `s=`
+**Częsty błąd — nieznane parametry, które WYWOŁUJĄ „Nieznane pola”:**
+- `strony=` → użyj `s=` (bez kropki)
+- `s.=` (z kropką) → użyj `s=`. Źródło pomyłki: dokumentacja pokazuje w PRZYKŁADACH tekst „s. 91–98” — kropka tam jest częścią renderowanej etykiety („s. ” przed liczbą), nie nazwą parametru; parametr nazywa się `s`. Przy wątpliwości co do nazwy pola rozstrzyga komunikat parsera („Nieznane pole”) + `expandtemplates`, nie dokumentacja
 - `rok=` → użyj `data=`
 - `wydarzenie=` → usuń (nie jest akceptowane)
 - `konferencja=` → usuń (nie jest akceptowane)
 - `współautorzy=` → nie istnieje (błąd „Nieznane pola" widoczny dopiero w render-checku serwera); wszystkich autorów wpisz do `autor=` po przecinku
 - `autor r=` → użyj `autor r=` (UWAGA: to jest dozwolone tylko z `rozdział=`)
 - `odpowiedzialność=` → rzadkie, ale dozwolone
+
+- `nazwisko=`/`imię=` (oraz warianty ponumerowane) — żywy moduł Cytuj je odrzuca („Nieznane pola”), a lokalny verify_render przepuszcza bez słowa; autorów zapisuj wyłącznie przez `autor=` (jeden) albo `autorzy=` (wielu), a refy konwertowane z obcego oryginału przekształcaj na autor/autorzy od razu w całości.
 
 ### 3.2a Wzorzec cytowania prac z arXiv (zweryfikowane expandtemplates, wrzesień 2026)
 
@@ -66,7 +69,7 @@ Zasady:
 - `czasopismo=arXiv` (nie `opublikowany=`) — szablon renderuje to jako cytowanie czasopisma z linkiem do arXiv
 - `doi=10.48550/arXiv.<ID>` — oficjalny DataCite DOI każdej pracy arXiv
 - `arxiv=<ID>` — goły identyfikator `NNNN.NNNNN`, bez `arXiv:` i bez `vN`
-- `data=` pełna data publikacji wersji v1 (z sekcji Submission history na arxiv.org), nie sam rok
+- `data=` pełna data publikacji wersji v1 (z sekcji Submission history na arxiv.org; programowo: `export.arxiv.org/api/query?id_list=<ID>` → pole `<published>`; gdy API timeoutuje, pobierz przez web_extract stronę `arxiv.org/abs/<ID>` — tytuł, autorzy i pełna data v1 z sekcji Submission history są tam kompletne), nie sam rok
 - NIE dodawaj `url=` — szablon sam generuje link `[//arxiv.org/abs/<ID> <ID>]`
 - NIE używaj pola `eprint=` — pl.wiki `{{cytuj}}` go nie rozpoznaje (inna składnia niż en.wiki)
 
@@ -80,6 +83,9 @@ pl.wiki `{{cytuj}}` NIE zna pola `tytuł publikacji=` ani `conference=` (render 
 
 Zasady: tytuł papera w `rozdział=`, tytuł proceedingsów w `tytuł=`, wydawca w `wydawca=`, strony w `s=`. Po każdej zmianie pól {{cytuj}} uruchom `expandtemplates` ALBO render-check — „Nieznane pola” wychodzi dopiero z serwera.
 
+### 3.2c Numery stron w refach książkowych i raportowych — z PDF-a, nie z pamięci
+Recenzent wymaga `s=` przy pozycji książkowej/raportowej — samo `rozdział=` albo ref bez strony to zarzut o brak precyzji. Gdy źródło ma PDF: pobierz go w całości, ekstrakuj tekstem (`pymupdf`: `"\n".join(p.get_text() for p in d)`) i wyznacz strony cytowanej sekcji, dopiero wtedy wpisuj `s=`. PDF nieosiągalny → zostaw ref bez `s=` (nie fabrykuj numerów) i nie twórz w prozie twierdzeń wymagających strony.
+
 ### 3.3 Definicja przed użyciem
 Pierwsze użycie `ref name` MUSI mieć pełną treść. Kolejne użycia są skrócone.
 
@@ -89,7 +95,7 @@ tekst<ref name="hist">{{cytuj|autor=Jan Kowalski|tytuł=...|s=302}}</ref>.
 późniejszy tekst<ref name="hist" />.
 ```
 
-**Błąd typowy przy tłumaczeniu:** użycie `<ref name="daalder" />` (skrótu) bez wcześniejszej definicji `<ref name="daalder">{{cytuj|...}}</ref>`. Skutek: komunikat „Brak tekstu w przypisie o nazwie daalder / BŁĄD PRZYPISÓW". Zawsze dodaj `name=` do pełnej definicji przy PIERWSZYM wystąpieniu, a nie do skrótu. Dotyczy też pisania nowego artykułu od zera: osadzaj pełną definicję w prozie od razu przy pierwszym użyciu; blok definicji zbierany pod `{{Przypisy}}` i tak trzeba będzie skryptowo roznieść po pierwszych użyciach.
+**Błąd typowy przy tłumaczeniu:** użycie `<ref name="daalder" />` (skrótu) bez wcześniejszej definicji `<ref name="daalder">{{cytuj|...}}</ref>`. Skutek: komunikat „Brak tekstu w przypisie o nazwie daalder / BŁĄD PRZYPISÓW". Zawsze dodaj `name=` do pełnej definicji przy PIERWSZYM wystąpieniu, a nie do skrótu. Dotyczy też pisania nowego artykułu od zera: osadzaj pełną definicję w prozie od razu przy pierwszym użyciu — NIGDY nie grupuj definicji refów w bloku pod `{{Przypisy}}` ani w sekcji końcowej: serwerowy render odrzuca taki układ całościowo (`mw-ext-cite-error`: „Brak tekstu w przypisie” ×N + „Błąd w składni” ×N), a blok i tak trzeba będzie skryptowo roznieść po pierwszych użyciach; wyjściem jest wzorzec inline przy pierwszym użyciu (tak trzymają żywe hasła pl.wiki), nie przenumerowanie.
 
 ### 3.4 Pozycja względem interpunkcji
 `<ref>` idzie PRZED kropką i przecinkiem:
@@ -97,21 +103,27 @@ późniejszy tekst<ref name="hist" />.
 - Niepoprawnie: `tekst.<ref name="x" />`
 - **Mechaniczny kontrol przy zleceniu „popraw interpunkcję i przypisy”:** skanuj plik regexem `</ref>([.,;:!?])` — łapie zdublowaną interpunkcję STOJĄCĄ PO przypisie. Uwaga na częsty fałszywy układ: przypis grupy `uwaga` kończy się kropką w swojej treści („…Tyrolem.</ref>”), a po nim stoi jeszcze kropka przed kolejnym refem — kropka należy do treści przypisu, duplikat za `</ref>` usuń. Skanuj też ` ([.,;:!?])<ref` (spacja+interpunkcja przed refem). Zwracaj numer linii i kontekst, nie poprawiaj „w głowie”.
 
+### 3.4a Flaga verify_render.py przy poprawnym wzorcu
+Flaga „[sprawdź ręcznie] interpunkcja po </ref>” w verify_render.py to zwykle fałszywy alarm: odpala się na każdym pełnym {{cytuj}} zakończonym kropką zdania (`…|język = en}}</ref>.`), choć to poprawny wzorzec (ref przed kropką), a finalny werdykt skryptu bywa „OK”. Zanim cokolwiek poprawisz, przeleć regexami z 3.4 i dotykaj wyłącznie realnych duplikatów.
+
 ### 3.5 Powtórzenia
 - `<ref name="x" />` – poprawnie
 - `{{r}}` bez argumentu – zdeprecjonowany; `{{r|nazwa}}` działa, ale każdy `{{r|nazwa}}` wymaga definicji `<ref name="nazwa">…</ref>` w pliku. Dopisując kolejne użycie istniejącego, bezimiennego przypisu, najpierw nadaj mu `name=` przy pierwszej definicji — inaczej render serwera zwróci „Brak tekstu w przypisie" (wykrywalne dopiero w verify script, nie w lokalnych grepach).
 
 ### 3.6 Sekcja przypisów
-`{{Przypisy}}` – NIE `<references>`. Normalizując stary artykuł, w którym definicje refów stoją wewnątrz `<references>`, przenieś pełną definicję do pierwszego użycia w prozie (kolejne użycia to skróty `<ref name="x" />`), a tag zamień na `{{Przypisy}}`.
+**Jedyna poprawna konstrukcja: `== Przypisy ==` + `{{Przypisy}}`** (nagłówek + szablon; szablon sam NIE renderuje tytułu sekcji — bez nagłówka lista przypisów spada bez własnej sekcji, a z innym nagłówkiem np. „Bibliografia" miesza funkcje). `{{Przypisy}}` – NIE `<references>`. Normalizując stary artykuł, w którym definicje refów stoją wewnątrz `<references>`, przenieś pełną definicję do pierwszego użycia w prozie (kolejne użycia to skróty `<ref name="x" />`), a tag zamień na `== Przypisy ==\n{{Przypisy}}`.
 
 ### 3.7 Równoważenie źródeł
 Jedno źródło maks. 4–5 przypisów. Rozkładaj tezy na różne, niezależne źródła.
 
 ### 3.8 Weryfikacja URL-i
-Każdy `url=` sprawdź przez web_fetch. Jeśli 404 lub timeout, usuń pole `url=` i zostaw sam opis bibliograficzny.
+Każdy `url=` sprawdź przez web_fetch. Jeśli 404 lub timeout, usuń pole `url=` i zostaw sam opis bibliograficzny. Przed oddaniem pliku zrób JEDEN batch-check wszystkich `url=` z pliku (skrypt: wyciągnij regexem, sprawdź statusy) — pojedynczy 404 wykryty dopiero przez czytelnika kosztuje zaufanie bardziej niż brak przypisu. 404 → podmień ref na żywe równoważne źródło tej samej tezy, nie tylko usuń pole. 403 przy paywallu/DOI to bot-blokada, nie martwy link — waliduj metadanymi (Crossref) i cytuj `doi=` bez `url=`.
 
 ### 3.9 Odsyłacz {{odn}}
 `{{odn|Nazwisko|Rok|s=88}}` w tekście wymaga kotwicy `{{odn/id|Nazwisko|Rok}}` na początku pozycji w Bibliografii — bez niej odsyłacz nie dowiąże się do pozycji („refs missing-definition" w verify).
+
+### 3.10 Cudzysłowy w prozie — preferencja użytkownika: parafraza z atrybucją
+Na pl.wiki NIE staramy się dawać dosłownych cytatów w prozie — wypowiedzi osób (oświadczenia, oceny, riposty) przekazuj mową zależną z atrybucją („oświadczył, że…”, „ocenił jako…”), zachowując ref przy zdaniu. Nowe hasło = zero cudzysłowów-cytatów w prozie; przy przepisywaniu cudzego tekstu istniejące cytaty w ramkach `{{Cytat}}` zostaw, ale pojedyncze cytaty wplecione w prozę konwertuj na parafrazę. Cudzysłów zostawiaj tylko, gdy dosłowne brzmienie jest istotne (definicja nazwy własnej, sporne sformułowanie) albo gdy już siedzi w źródle-aktu. Każde otwarte „„” w oddanym pliku to potencjalny zarzut — po skończeniu liczniku `t.count('„')` sprawdź, czy każdy pozostały ma uzasadnienie.
 
 ## Grafiki z Commons
 
@@ -163,8 +175,9 @@ Każdy `url=` sprawdź przez web_fetch. Jeśli 404 lub timeout, usuń pole `url=
 
 6. **Przy aktualizacji istniejącego artykułu audytuj ZASTANE QID-y.** Wcześniejsi edytorzy też zgadywali QID-y — przy touchaniu artykułu wypisz wszystkie `Q=` w pliku i zweryfikuj każdą encję przez sitelinki: `action=wbgetentities&ids=Q...|Q...&format=json` (wraca `sitelinks`; encja bez sitelinków = podejrzana). Realny błąd zastany: `Q134895337` opisywał booster rakietowy, nie superkomputer (`Q141613074`, ma enwiki) — link-interwiki wskazywał złe hasło. Nie lecz złego QID-u przez dodanie drugiego linku — popraw istniejący.
 
-## Pola `{{Cytuj}}` — znane pułapki (wykrywalne tylko przez verify script)
-- `{{Cytuj}}` **nie ma** pola `autor2` — użyj `autor=` (wielu po przecinku) lub `autorzy=`; `autor2` przechodzi lokalnie, ale serwerowy render zwraca `Nieznane pola`, dlatego KAŻDA zmiana przypisu wymaga ponownego verify scriptu.
-- Poprawne pola: `autor`, `autorzy`, `tytuł`, `opublikowany`, `data`, `url`, `dostęp`, `język`, `cytat`.
+## Pola `{{Cytuj}}` — znane pułapki („Nieznane pola” wychodzi z podglądu wklejenia, nie z verify_render)
+- `{{Cytuj}}` **nie ma** pola `autor2` — użyj `autor=` (wielu po przecinku) lub `autorzy=`.
+- `nazwisko=`/`imię=` (i warianty ponumerowane) — ten sam mechanizm: verify_render przepuszcza oba przypadki bez słowa, bo „Nieznane pola” to lint podglądu wklejenia (banner „Błąd skryptu”), nie komunikat renderu. Jedynym wiarygodnym testem niepewnych parametrów cytowania jest podgląd wklejenia albo expandtemplates — dlatego w nowych refach używaj wyłącznie pól z tabeli 3.2.
+- Poprawne pola: `autor`, `tytuł`, `opublikowany`, `czasopismo`, `data`, `url`, `data dostępu`, `język`, `doi`, `wolumin`, `numer`, `s` (bez `autorzy=` — patrz tabela 3.2).
 - Usuwanie `{{Link-i|en|...}}` (brak tego szablonu na pl.wiki) zamieniaj na gładki opis w tekście, NIE na zagnieżdżony nawias `(... (ang. ...))` — podwójny nawias też jest wadą, choć niewidoczną dla parsera.
 

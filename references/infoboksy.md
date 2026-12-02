@@ -4,6 +4,9 @@
 
 Wykryj typ artykułu i dobierz odpowiedni infobox. Infobox jest opcjonalny, ale zalecany.
 
+### Warianty i rozwinięcia („X+”, „X Mk2”)
+Dla hasła-wariantu nie wymyślaj zestawu pól od zera: pobierz raw wikitext hasła bazowego (`action=parse&prop=wikitext`) i skopiuj jego zestaw pól tego samego szablonu, zmieniając wartości i dopisując tylko nowe, zweryfikowane pola. Spójność nazw pól z żywym hasłem bazowym minimalizuje ryzyko „Nieznane pola” w renderze serwerowym.
+
 ### Dla osób
 ```wiki
 {{Biogram infobox
@@ -18,7 +21,7 @@ Wykryj typ artykułu i dobierz odpowiedni infobox. Infobox jest opcjonalny, ale 
  |Alma Mater          = 
  |stanowisko          = 
  |rodzice             = 
- |dzieci              = 
+ |dzieci             = 
  |odznaczenia         = 
  |commons             = 
  |www                 = 
@@ -114,6 +117,10 @@ To NIE jest ten sam szablon co `{{Instytucja państwowa infobox}}`. Pola poprawn
 ```
 Pola poprawne dla `{{Akt prawny infobox}}` (zweryfikowane w sesji, sierpień 2026): `tytuł aktu`, `tytuł oryginalny`, `grafika`, `opis grafiki`, `państwo`, `data wydania`, `miejsce publikacji`, `data wejścia w życie`, `rodzaj aktu`, `przedmiot regulacji`, `status`, `utrata mocy obowiązującej z dniem`, `ostatnio zmieniony przez`, `wejście w życie ostatniej zmiany`, `wikiźródła`, `commons`.
 **Nieistniejące pola (błąd „Nieznane pola"):** `nazwa`, `nazwa oryginalna`, `rodzaj`, `data uchwalenia`, `www`. Tytuł podajesz jako `|tytuł aktu=` (nie `|nazwa=`), a datę wejścia jako `|data wejścia w życie=` (nie `|data uchwalenia=`). Ten szablon NIE ma pola `www`. Projekt nieprzyjętego aktu: domyślnie bez infoboksa — szablon opisuje akt przyjęty; status legislacyjny opisz w prozie.
+
+### Dla języków programowania — {{Język programowania infobox}}
+Pola potwierdzone renderem serwerowym (listopad 2026): `nazwa`, `logo`, `data` (premiera), `paradygmat`, `twórca`, `wersja`, `wersja testowa`, `typowanie`, `implementacje`, `pochodne`, `licencja`, `platforma`, `system`, `wikibooks`, `commons`, `www`.
+**Nieakceptowane pole mimo obecności w źródle szablonu: `rodzaj`** (render → „Nieznane pola: „rodzaj””). Typ obiektu (asystent dowodzenia itp.) podawaj w prozie, nie w infoboxie. Wyliczenie pól z wikitextu szablonu regexem daje FAŁSZYWE POZYTYWY (pole może stać w komentarzu/dokumentacji szablony) — rozstrzygający jest wyłącznie render serwerowy draftu (`action=parse` z `contentmodel=wikitext`).
 
 ### Dla seriali/filmów
 ```wiki

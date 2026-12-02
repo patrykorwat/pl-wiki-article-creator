@@ -29,3 +29,4 @@ Portal Głównego Zarządu Wywiadowczego Ukrainy (DIU/HUR): `https://war-sanctio
 - Atrybucja typu broni do zdarzenia: oświadczenie MON/wywiadu > pojedyncza relacja medialna; bez źródła wprost stwierdzającego typ, opisuj zdarzenie bez typu („nie potwierdzono, że...").
 - Nazwy wyrobów (silniki, głowice, systemy nawigacji) to identyfikatory (łączniki, wielkość liter, cyfry): odmieniaj tylko końcówkę fleksyjną, nie przebudowuj wewnętrznego zapisu.
 - Portal ma trzy wersje językowe, które mogą się drobno różnić — cytuj tę, którą czytałeś.
+- Roczne liczby produkcji per typ i format sekcji produkcyjnej na en.wiki: `osint-russian-arms-production.md` (ten sam skill).

@@ -30,3 +30,5 @@ def normalize(t):
 
 ## Lekcja praktyczna
 Kropka wypadająca między refami albo przed nowym zdaniem to typowy skutek masowego przenoszenia refów regexem — po każdej operacji odpal pełną baterię (4 wzorce) i verify_pl_wiki_article.py (łapie `Brak tekstu w przypisie` i `Nieznane pola`, ale nie łapie złego umiejscowienia interpunkcji).
+
+Ostrzeżenie `[sprawdź ręcznie] interpunkcja po </ref>` z verify_render.py flaguje też POPRAWNY wzorzec `def</ref>.` (pełna definicja w refie, kropka po) — nie edytuj na ślepo. Ręczny check ogranicza się do podwójnej interpunkcji (`</ref>. <ref`, `..`) i kropek przed refem (4 powyższe regexy).
